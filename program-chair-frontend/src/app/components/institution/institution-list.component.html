@@ -1,0 +1,38 @@
+<div class="institution-list-container">
+  <h2>Institutions</h2>
+  <button class="add-btn" (click)="onAdd()">Add Institution</button>
+  <div *ngIf="loading" class="loading">Loading institutions...</div>
+  <table *ngIf="!loading && institutions.length" class="institution-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>City</th>
+        <th>Country</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let institution of institutions">
+        <td>{{ institution.name }}</td>
+        <td>{{ institution.institutionType }}</td>
+        <td>{{ institution.city }}</td>
+        <td>{{ institution.country }}</td>
+        <td>
+          <button class="edit-btn" (click)="onEdit(institution)">Edit</button>
+          <button class="delete-btn" (click)="onDelete(institution.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !institutions.length" class="empty">No institutions found.</div>
+
+  <div *ngIf="showForm" class="form-modal">
+    <app-institution-form
+      [institution]="editInstitution"
+      (save)="onSave($event)"
+      (cancel)="onCancel()"
+    ></app-institution-form>
+    <button class="close-btn" (click)="onCancel()">Close</button>
+  </div>
+</div>

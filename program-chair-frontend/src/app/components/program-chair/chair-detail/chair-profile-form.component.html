@@ -1,0 +1,13 @@
+<form class="profile-form" (ngSubmit)="save()">
+  <h4>Edit Profile</h4>
+  <label>Bio:
+    <textarea [(ngModel)]="bio" name="bio" required></textarea>
+  </label>
+  <label>Expertise:
+    <input type="text" [(ngModel)]="expertise" name="expertise" required />
+  </label>
+  <div class="form-actions">
+    <button type="submit">Save</button>
+    <button type="button" (click)="cancel()">Cancel</button>
+  </div>
+</form>

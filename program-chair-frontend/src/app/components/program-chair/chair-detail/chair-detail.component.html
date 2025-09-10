@@ -1,0 +1,37 @@
+<div class="chair-detail" *ngIf="chair">
+  <h3>Program Chair Details</h3>
+  <p><strong>ID:</strong> {{ chair.chair_id }}</p>
+  <p><strong>Name:</strong> {{ chair.name }}</p>
+  <p><strong>Email:</strong> {{ chair.email_id }}</p>
+  <p><strong>Phone:</strong> {{ chair.phone_no }}</p>
+  <p><strong>Affiliation:</strong> {{ chair.affiliation }}</p>
+  <div *ngIf="chair.profile">
+    <h4>Profile <button (click)="openProfileForm()">Edit</button></h4>
+    <p><strong>Bio:</strong> {{ chair.profile.bio }}</p>
+    <p><strong>Expertise:</strong> {{ chair.profile.expertise }}</p>
+  </div>
+  <div *ngIf="chair.conferences">
+    <h4>Conferences Managed <button (click)="openConferenceForm()">Add</button></h4>
+    <ul>
+      <li *ngFor="let conf of chair.conferences">
+        {{ conf.name }} ({{ conf.location }})
+        <button (click)="openConferenceForm(conf)">Edit</button>
+        <button (click)="deleteConference(conf)">Delete</button>
+      </li>
+    </ul>
+  </div>
+  <div *ngIf="chair.committees">
+    <h4>Committees <button (click)="openCommitteeForm()">Add</button></h4>
+    <ul>
+      <li *ngFor="let comm of chair.committees">
+        {{ comm.name }}
+        <button (click)="openCommitteeForm(comm)">Edit</button>
+        <button (click)="deleteCommittee(comm)">Delete</button>
+      </li>
+    </ul>
+  </div>
+
+  <app-chair-profile-form *ngIf="showProfileForm" [profile]="chair.profile ?? null" (saveProfile)="onSaveProfile($event)" (cancelProfile)="closeProfileForm()"></app-chair-profile-form>
+  <app-chair-conference-form *ngIf="showConferenceForm" [conference]="editConference" (saveConference)="onSaveConference($event)" (cancelConference)="closeConferenceForm()"></app-chair-conference-form>
+  <app-chair-committee-form *ngIf="showCommitteeForm" [committee]="editCommittee" (saveCommittee)="onSaveCommittee($event)" (cancelCommittee)="closeCommitteeForm()"></app-chair-committee-form>
+</div>

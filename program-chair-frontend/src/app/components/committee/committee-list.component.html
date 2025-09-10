@@ -1,0 +1,35 @@
+<div class="committee-list-container">
+  <h2>Committees</h2>
+  <button class="add-btn" (click)="onAdd()">Add Committee</button>
+  <div *ngIf="loading" class="loading">Loading committees...</div>
+  <table *ngIf="!loading && committees.length" class="committee-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let committee of committees">
+        <td>{{ committee.name }}</td>
+        <td>{{ committee.committeeType }}</td>
+        <td>{{ committee.isActive ? 'Yes' : 'No' }}</td>
+        <td>
+          <button class="edit-btn" (click)="onEdit(committee)">Edit</button>
+          <button class="delete-btn" (click)="onDelete(committee.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !committees.length" class="empty">No committees found.</div>
+
+  <div *ngIf="showForm" class="form-modal">
+    <app-committee-form
+      [committee]="editCommittee"
+      (save)="onSave($event)"
+    ></app-committee-form>
+    <button class="close-btn" (click)="onCancel()">Close</button>
+  </div>
+</div>

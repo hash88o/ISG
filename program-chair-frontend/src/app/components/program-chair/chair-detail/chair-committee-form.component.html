@@ -1,0 +1,13 @@
+<form class="committee-form" (ngSubmit)="save()">
+  <h4>{{ committee ? 'Edit' : 'Add' }} Committee</h4>
+  <label>Name:
+    <input type="text" [(ngModel)]="name" name="name" required />
+  </label>
+  <label>Description:
+    <input type="text" [(ngModel)]="description" name="description" required />
+  </label>
+  <div class="form-actions">
+    <button type="submit">Save</button>
+    <button type="button" (click)="cancel()">Cancel</button>
+  </div>
+</form>

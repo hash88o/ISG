@@ -1,0 +1,27 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="research-area-form">
+  <div class="form-row">
+    <label>Name*</label>
+    <input formControlName="name" required />
+  </div>
+  <div class="form-row">
+    <label>Area Code</label>
+    <input formControlName="areaCode" />
+  </div>
+  <div class="form-row">
+    <label>Description</label>
+    <textarea formControlName="description"></textarea>
+  </div>
+  <div class="form-row">
+    <label>Parent Area</label>
+    <input formControlName="parentArea" />
+  </div>
+  <div class="form-row">
+    <label>Keywords</label>
+    <input formControlName="keywords" />
+  </div>
+  <div class="form-row">
+    <label>Active</label>
+    <input type="checkbox" formControlName="isActive" />
+  </div>
+  <button type="submit" [disabled]="form.invalid">Save</button>
+</form>

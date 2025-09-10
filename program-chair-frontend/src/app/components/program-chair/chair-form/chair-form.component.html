@@ -1,0 +1,19 @@
+<form class="chair-form" (ngSubmit)="save()">
+  <h3>{{ chair ? 'Edit' : 'Add' }} Program Chair</h3>
+  <label>Email:
+    <input type="email" [(ngModel)]="email_id" name="email_id" required />
+  </label>
+  <label>Name:
+    <input type="text" [(ngModel)]="name" name="name" required />
+  </label>
+  <label>Phone:
+    <input type="text" [(ngModel)]="phone_no" name="phone_no" required />
+  </label>
+  <label>Affiliation:
+    <input type="text" [(ngModel)]="affiliation" name="affiliation" required />
+  </label>
+  <div class="form-actions">
+    <button type="submit">Save</button>
+    <button type="button" (click)="cancel()">Cancel</button>
+  </div>
+</form>

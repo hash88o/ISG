@@ -1,0 +1,35 @@
+<div class="chair-list-container">
+  <h2>Program Chairs</h2>
+  <button (click)="addChair()">Add Program Chair</button>
+  <div *ngIf="loading">Loading...</div>
+  <table *ngIf="!loading && chairs.length" class="chair-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Affiliation</th>
+  <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let chair of chairs">
+        <td>{{ chair.chair_id }}</td>
+        <td>{{ chair.name }}</td>
+        <td>{{ chair.email_id }}</td>
+        <td>{{ chair.phone_no }}</td>
+        <td>{{ chair.affiliation }}</td>
+        <td>
+          <button (click)="edit(chair)">Edit</button>
+          <button (click)="delete(chair)">Delete</button>
+          <a [routerLink]="['/program-chairs', chair.chair_id]">
+            <button>View</button>
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !chairs.length">No Program Chairs found.</div>
+  <app-chair-form *ngIf="showForm" [chair]="editChair" (close)="onFormClose($event)"></app-chair-form>
+</div>

@@ -1,0 +1,35 @@
+<div class="research-area-list-container">
+  <h2>Research Areas</h2>
+  <button class="add-btn" (click)="onAdd()">Add Research Area</button>
+  <div *ngIf="loading" class="loading">Loading research areas...</div>
+  <table *ngIf="!loading && researchAreas.length" class="research-area-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Area Code</th>
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let researchArea of researchAreas">
+        <td>{{ researchArea.name }}</td>
+        <td>{{ researchArea.areaCode }}</td>
+        <td>{{ researchArea.isActive ? 'Yes' : 'No' }}</td>
+        <td>
+          <button class="edit-btn" (click)="onEdit(researchArea)">Edit</button>
+          <button class="delete-btn" (click)="onDelete(researchArea.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !researchAreas.length" class="empty">No research areas found.</div>
+
+  <div *ngIf="showForm" class="form-modal">
+    <app-research-area-form
+      [researchArea]="editResearchArea"
+      (save)="onSave($event)"
+    ></app-research-area-form>
+    <button class="close-btn" (click)="onCancel()">Close</button>
+  </div>
+</div>

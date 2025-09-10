@@ -1,0 +1,39 @@
+<div class="conference-list-container">
+  <h2>Conferences</h2>
+  <button class="add-btn" (click)="onAdd()">Add Conference</button>
+  <div *ngIf="loading" class="loading">Loading conferences...</div>
+  <table *ngIf="!loading && conferences.length" class="conference-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Status</th>
+        <th>Start</th>
+        <th>End</th>
+        <th>Location</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let conference of conferences">
+        <td>{{ conference.name }}</td>
+        <td>{{ conference.status }}</td>
+        <td>{{ conference.startDate }}</td>
+        <td>{{ conference.endDate }}</td>
+        <td>{{ conference.location }}</td>
+        <td>
+          <button class="edit-btn" (click)="onEdit(conference)">Edit</button>
+          <button class="delete-btn" (click)="onDelete(conference.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!loading && !conferences.length" class="empty">No conferences found.</div>
+
+  <div *ngIf="showForm" class="form-modal">
+    <app-conference-form
+      [conference]="editConference"
+      (save)="onSave($event)"
+    ></app-conference-form>
+    <button class="close-btn" (click)="onCancel()">Close</button>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="institution-form">
+  <div class="form-row">
+    <label>Name*</label>
+    <input formControlName="name" required />
+  </div>
+  <div class="form-row">
+    <label>Code</label>
+    <input formControlName="institutionCode" />
+  </div>
+  <div class="form-row">
+    <label>Type</label>
+    <select formControlName="institutionType">
+      <option *ngFor="let type of institutionTypes" [value]="type">{{ type }}</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label>Address</label>
+    <input formControlName="address" />
+  </div>
+  <div class="form-row">
+    <label>City</label>
+    <input formControlName="city" />
+  </div>
+  <div class="form-row">
+    <label>State</label>
+    <input formControlName="state" />
+  </div>
+  <div class="form-row">
+    <label>Country</label>
+    <input formControlName="country" />
+  </div>
+  <div class="form-row">
+    <label>Postal Code</label>
+    <input formControlName="postalCode" />
+  </div>
+  <div class="form-row">
+    <label>Website</label>
+    <input formControlName="websiteUrl" />
+  </div>
+  <div class="form-row">
+    <label>Established Year</label>
+    <input formControlName="establishedYear" type="number" />
+  </div>
+  <div class="form-row">
+    <label>Accreditation</label>
+    <input formControlName="accreditation" />
+  </div>
+  <button type="submit" [disabled]="form.invalid">Save</button>
+</form>
