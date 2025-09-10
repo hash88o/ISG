@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommitteeService } from '../../services/committee.service';
-import { Committee } from '../../models/relationships.model';
+import { Committee } from '../../models/program-chair.model';
 import { CommitteeFormComponent } from './committee-form/committee-form.component';
 import { CommonModule } from '@angular/common';
 @Component({

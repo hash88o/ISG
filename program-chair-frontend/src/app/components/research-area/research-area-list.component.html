@@ -14,8 +14,8 @@
     <tbody>
       <tr *ngFor="let researchArea of researchAreas">
         <td>{{ researchArea.name }}</td>
-        <td>{{ researchArea.areaCode }}</td>
-        <td>{{ researchArea.isActive ? 'Yes' : 'No' }}</td>
+        <td>{{ researchArea.areaCode || 'N/A' }}</td>
+        <td>{{ researchArea.isActive !== false ? 'Yes' : 'No' }}</td>
         <td>
           <button class="edit-btn" (click)="onEdit(researchArea)">Edit</button>
           <button class="delete-btn" (click)="onDelete(researchArea.id)">Delete</button>

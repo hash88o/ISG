@@ -1,10 +1,24 @@
 <form class="profile-form" (ngSubmit)="save()">
   <h4>Edit Profile</h4>
-  <label>Bio:
-    <textarea [(ngModel)]="bio" name="bio" required></textarea>
+  <label
+    >Nationality:
+    <input type="text" [(ngModel)]="nationality" name="nationality" />
   </label>
-  <label>Expertise:
-    <input type="text" [(ngModel)]="expertise" name="expertise" required />
+  <label
+    >Publications Count:
+    <input type="number" [(ngModel)]="publicationsCount" name="publicationsCount" />
+  </label>
+  <label
+    >Awards Received:
+    <textarea [(ngModel)]="awardsReceived" name="awardsReceived"></textarea>
+  </label>
+  <label
+    >LinkedIn Profile:
+    <input type="text" [(ngModel)]="socialLinkedin" name="socialLinkedin" />
+  </label>
+  <label
+    >Twitter Handle:
+    <input type="text" [(ngModel)]="socialTwitter" name="socialTwitter" />
   </label>
   <div class="form-actions">
     <button type="submit">Save</button>

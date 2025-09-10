@@ -15,21 +15,30 @@ export class ChairProfileFormComponent {
   @Output() saveProfile = new EventEmitter<ChairProfile>();
   @Output() cancelProfile = new EventEmitter<void>();
 
-  bio = '';
-  expertise = '';
+  nationality = '';
+  publicationsCount: number | null = null;
+  awardsReceived = '';
+  socialLinkedin = '';
+  socialTwitter = '';
 
   ngOnInit() {
     if (this.profile) {
-      this.bio = this.profile.bio;
-      this.expertise = this.profile.expertise;
+      this.nationality = this.profile.nationality || '';
+      this.publicationsCount = this.profile.publicationsCount || null;
+      this.awardsReceived = this.profile.awardsReceived || '';
+      this.socialLinkedin = this.profile.socialLinkedin || '';
+      this.socialTwitter = this.profile.socialTwitter || '';
     }
   }
 
   save() {
     this.saveProfile.emit({
-      id: this.profile?.id ?? 0,
-      bio: this.bio,
-      expertise: this.expertise
+      id: this.profile?.id,
+      nationality: this.nationality || undefined,
+      publicationsCount: this.publicationsCount || undefined,
+      awardsReceived: this.awardsReceived || undefined,
+      socialLinkedin: this.socialLinkedin || undefined,
+      socialTwitter: this.socialTwitter || undefined
     });
   }
 

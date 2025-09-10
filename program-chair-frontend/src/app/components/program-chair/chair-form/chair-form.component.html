@@ -1,19 +1,150 @@
-<form class="chair-form" (ngSubmit)="save()">
-  <h3>{{ chair ? 'Edit' : 'Add' }} Program Chair</h3>
-  <label>Email:
-    <input type="email" [(ngModel)]="email_id" name="email_id" required />
-  </label>
-  <label>Name:
-    <input type="text" [(ngModel)]="name" name="name" required />
-  </label>
-  <label>Phone:
-    <input type="text" [(ngModel)]="phone_no" name="phone_no" required />
-  </label>
-  <label>Affiliation:
-    <input type="text" [(ngModel)]="affiliation" name="affiliation" required />
-  </label>
-  <div class="form-actions">
-    <button type="submit">Save</button>
-    <button type="button" (click)="cancel()">Cancel</button>
-  </div>
-</form>
+<div class="chair-form-container">
+  <form class="chair-form" (ngSubmit)="save()" #chairForm="ngForm">
+    <h3>{{ chair ? 'Edit' : 'Add' }} Program Chair</h3>
+
+    <!-- Basic Information Section -->
+    <fieldset class="form-section">
+      <legend>Basic Information</legend>
+
+      <div class="form-group">
+        <label for="emailId">Email <span class="required">*</span></label>
+        <input
+          type="email"
+          id="emailId"
+          [(ngModel)]="emailId"
+          name="emailId"
+          required
+          class="form-control"
+          placeholder="Enter email address"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="name">Name <span class="required">*</span></label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="name"
+          name="name"
+          required
+          class="form-control"
+          placeholder="Enter full name"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="phoneNo">Phone Number <span class="required">*</span></label>
+        <input
+          type="tel"
+          id="phoneNo"
+          [(ngModel)]="phoneNo"
+          name="phoneNo"
+          required
+          class="form-control"
+          placeholder="Enter phone number"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="affiliation">Affiliation <span class="required">*</span></label>
+        <input
+          type="text"
+          id="affiliation"
+          [(ngModel)]="affiliation"
+          name="affiliation"
+          required
+          class="form-control"
+          placeholder="Enter affiliation"
+        />
+      </div>
+    </fieldset>
+
+    <!-- Professional Information Section -->
+    <fieldset class="form-section">
+      <legend>Professional Information</legend>
+
+      <div class="form-group">
+        <label for="yearsOfExperience">Years of Experience</label>
+        <input
+          type="number"
+          id="yearsOfExperience"
+          [(ngModel)]="yearsOfExperience"
+          name="yearsOfExperience"
+          min="0"
+          class="form-control"
+          placeholder="Enter years of experience"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="specialization">Specialization</label>
+        <input
+          type="text"
+          id="specialization"
+          [(ngModel)]="specialization"
+          name="specialization"
+          class="form-control"
+          placeholder="Enter area of specialization"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Biography</label>
+        <textarea
+          id="bio"
+          [(ngModel)]="bio"
+          name="bio"
+          rows="4"
+          class="form-control"
+          placeholder="Enter biography"
+        ></textarea>
+      </div>
+    </fieldset>
+
+    <!-- Relationships Section -->
+    <fieldset class="form-section">
+      <legend>Affiliations</legend>
+
+      <div class="form-group">
+        <label for="institution">Institution</label>
+        <select
+          id="institution"
+          [(ngModel)]="selectedInstitutionId"
+          name="institution"
+          class="form-control"
+        >
+          <option value="">Select an institution</option>
+          <option *ngFor="let inst of institutions" [value]="inst.id">
+            {{ inst.name }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Research Areas</label>
+        <div class="checkbox-group">
+          <div *ngFor="let area of researchAreas" class="checkbox-item">
+            <input
+              type="checkbox"
+              [id]="'area-' + area.id"
+              [checked]="isResearchAreaSelected(area.id)"
+              (change)="onResearchAreaChange(area.id, $event.target.checked)"
+            />
+            <label [for]="'area-' + area.id">{{ area.name }}</label>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Form Actions -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="loading || !chairForm.valid">
+        <span *ngIf="loading">Saving...</span>
+        <span *ngIf="!loading">{{ chair ? 'Update' : 'Create' }}</span>
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="loading">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

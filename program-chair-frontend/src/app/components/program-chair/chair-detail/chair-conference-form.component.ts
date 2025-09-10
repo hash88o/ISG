@@ -17,22 +17,31 @@ export class ChairConferenceFormComponent {
 
   name = '';
   location = '';
-  date = '';
+  startDate = '';
+  endDate = '';
+  description = '';
+  website = '';
 
   ngOnInit() {
     if (this.conference) {
       this.name = this.conference.name;
       this.location = this.conference.location;
-      this.date = this.conference.date;
+      this.startDate = this.conference.startDate || '';
+      this.endDate = this.conference.endDate || '';
+      this.description = this.conference.description || '';
+      this.website = this.conference.website || '';
     }
   }
 
   save() {
     this.saveConference.emit({
-      id: this.conference?.id ?? 0,
+      id: this.conference?.id,
       name: this.name,
       location: this.location,
-      date: this.date
+      startDate: this.startDate,
+      endDate: this.endDate,
+      description: this.description || undefined,
+      website: this.website || undefined
     });
   }
 

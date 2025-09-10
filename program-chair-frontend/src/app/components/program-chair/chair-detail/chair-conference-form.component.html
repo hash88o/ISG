@@ -6,8 +6,17 @@
   <label>Location:
     <input type="text" [(ngModel)]="location" name="location" required />
   </label>
-  <label>Date:
-    <input type="date" [(ngModel)]="date" name="date" required />
+  <label>Start Date:
+    <input type="date" [(ngModel)]="startDate" name="startDate" required />
+  </label>
+  <label>End Date:
+    <input type="date" [(ngModel)]="endDate" name="endDate" required />
+  </label>
+  <label>Description:
+    <textarea [(ngModel)]="description" name="description" rows="3"></textarea>
+  </label>
+  <label>Website:
+    <input type="url" [(ngModel)]="website" name="website" placeholder="https://..." />
   </label>
   <div class="form-actions">
     <button type="submit">Save</button>

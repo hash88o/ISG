@@ -1,14 +1,33 @@
 <div class="chair-detail" *ngIf="chair">
   <h3>Program Chair Details</h3>
-  <p><strong>ID:</strong> {{ chair.chair_id }}</p>
+  <p><strong>ID:</strong> {{ chair.chairId || chair.id }}</p>
   <p><strong>Name:</strong> {{ chair.name }}</p>
-  <p><strong>Email:</strong> {{ chair.email_id }}</p>
-  <p><strong>Phone:</strong> {{ chair.phone_no }}</p>
+  <p><strong>Email:</strong> {{ chair.emailId }}</p>
+  <p><strong>Phone:</strong> {{ chair.phoneNo }}</p>
   <p><strong>Affiliation:</strong> {{ chair.affiliation }}</p>
-  <div *ngIf="chair.profile">
+  <p *ngIf="chair.yearsOfExperience">
+    <strong>Experience:</strong> {{ chair.yearsOfExperience }} years
+  </p>
+  <p *ngIf="chair.specialization"><strong>Specialization:</strong> {{ chair.specialization }}</p>
+  <p *ngIf="chair.bio"><strong>Biography:</strong> {{ chair.bio }}</p>
+  <p *ngIf="chair.institution"><strong>Institution:</strong> {{ chair.institution.name }}</p>
+  <div *ngIf="chair.chairProfile">
     <h4>Profile <button (click)="openProfileForm()">Edit</button></h4>
-    <p><strong>Bio:</strong> {{ chair.profile.bio }}</p>
-    <p><strong>Expertise:</strong> {{ chair.profile.expertise }}</p>
+    <p *ngIf="chair.chairProfile.nationality">
+      <strong>Nationality:</strong> {{ chair.chairProfile.nationality }}
+    </p>
+    <p *ngIf="chair.chairProfile.publicationsCount">
+      <strong>Publications:</strong> {{ chair.chairProfile.publicationsCount }}
+    </p>
+    <p *ngIf="chair.chairProfile.awardsReceived">
+      <strong>Awards:</strong> {{ chair.chairProfile.awardsReceived }}
+    </p>
+    <p *ngIf="chair.chairProfile.socialLinkedin">
+      <strong>LinkedIn:</strong> {{ chair.chairProfile.socialLinkedin }}
+    </p>
+    <p *ngIf="chair.chairProfile.socialTwitter">
+      <strong>Twitter:</strong> {{ chair.chairProfile.socialTwitter }}
+    </p>
   </div>
   <div *ngIf="chair.conferences">
     <h4>Conferences Managed <button (click)="openConferenceForm()">Add</button></h4>
@@ -31,7 +50,22 @@
     </ul>
   </div>
 
-  <app-chair-profile-form *ngIf="showProfileForm" [profile]="chair.profile ?? null" (saveProfile)="onSaveProfile($event)" (cancelProfile)="closeProfileForm()"></app-chair-profile-form>
-  <app-chair-conference-form *ngIf="showConferenceForm" [conference]="editConference" (saveConference)="onSaveConference($event)" (cancelConference)="closeConferenceForm()"></app-chair-conference-form>
-  <app-chair-committee-form *ngIf="showCommitteeForm" [committee]="editCommittee" (saveCommittee)="onSaveCommittee($event)" (cancelCommittee)="closeCommitteeForm()"></app-chair-committee-form>
+  <app-chair-profile-form
+    *ngIf="showProfileForm"
+    [profile]="chair.chairProfile ?? null"
+    (saveProfile)="onSaveProfile($event)"
+    (cancelProfile)="closeProfileForm()"
+  ></app-chair-profile-form>
+  <app-chair-conference-form
+    *ngIf="showConferenceForm"
+    [conference]="editConference"
+    (saveConference)="onSaveConference($event)"
+    (cancelConference)="closeConferenceForm()"
+  ></app-chair-conference-form>
+  <app-chair-committee-form
+    *ngIf="showCommitteeForm"
+    [committee]="editCommittee"
+    (saveCommittee)="onSaveCommittee($event)"
+    (cancelCommittee)="closeCommitteeForm()"
+  ></app-chair-committee-form>
 </div>

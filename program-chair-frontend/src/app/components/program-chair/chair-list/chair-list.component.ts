@@ -62,16 +62,16 @@ export class ChairListComponent implements OnInit {
   }
 
   delete(chair: ProgramChair) {
-    if (!chair?.chair_id) {
-      console.error('Invalid chair or chair_id');
+    if (!chair?.id) {
+      console.error('Invalid chair or chair ID');
       return;
     }
 
     if (confirm(`Are you sure you want to delete program chair "${chair.name}"?`)) {
       this.loading = true;
-      this.chairService.delete(chair.chair_id).subscribe({
+      this.chairService.delete(chair.id).subscribe({
         next: () => {
-          console.log('Successfully deleted chair:', chair.chair_id);
+          console.log('Successfully deleted chair:', chair.id);
           this.loadChairs();
         },
         error: (error) => {

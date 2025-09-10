@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ResearchAreaService } from '../../services/research-area.service';
-import { ResearchArea } from '../../models/relationships.model';
+import { ResearchArea } from '../../models/program-chair.model';
 import { ResearchAreaFormComponent } from './research-area-form/research-area-form.component';
 import { CommonModule } from '@angular/common';
 @Component({

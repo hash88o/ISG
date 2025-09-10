@@ -5,31 +5,39 @@
   <table *ngIf="!loading && chairs.length" class="chair-table">
     <thead>
       <tr>
-        <th>ID</th>
+        <th>Chair ID</th>
         <th>Name</th>
         <th>Email</th>
         <th>Phone</th>
         <th>Affiliation</th>
-  <th>Actions</th>
+        <th>Experience</th>
+        <th>Institution</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
       <tr *ngFor="let chair of chairs">
-        <td>{{ chair.chair_id }}</td>
+        <td>{{ chair.chairId || 'N/A' }}</td>
         <td>{{ chair.name }}</td>
-        <td>{{ chair.email_id }}</td>
-        <td>{{ chair.phone_no }}</td>
+        <td>{{ chair.emailId }}</td>
+        <td>{{ chair.phoneNo }}</td>
         <td>{{ chair.affiliation }}</td>
+        <td>{{ chair.yearsOfExperience || 'N/A' }} years</td>
+        <td>{{ chair.institution?.name || 'N/A' }}</td>
         <td>
-          <button (click)="edit(chair)">Edit</button>
-          <button (click)="delete(chair)">Delete</button>
-          <a [routerLink]="['/program-chairs', chair.chair_id]">
-            <button>View</button>
+          <button class="btn btn-secondary" (click)="edit(chair)">Edit</button>
+          <button class="btn btn-danger" (click)="delete(chair)">Delete</button>
+          <a [routerLink]="['/program-chairs', chair.id]">
+            <button class="btn btn-primary">View</button>
           </a>
         </td>
       </tr>
     </tbody>
   </table>
   <div *ngIf="!loading && !chairs.length">No Program Chairs found.</div>
-  <app-chair-form *ngIf="showForm" [chair]="editChair" (close)="onFormClose($event)"></app-chair-form>
+  <app-chair-form
+    *ngIf="showForm"
+    [chair]="editChair"
+    (close)="onFormClose($event)"
+  ></app-chair-form>
 </div>

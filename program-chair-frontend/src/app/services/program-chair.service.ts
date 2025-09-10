@@ -10,7 +10,8 @@ export class ProgramChairService {
   private apiUrl = 'http://localhost:8080/api/program-chairs';
   private httpOptions = {
     headers: new HttpHeaders({
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
     })
   };
 
@@ -46,7 +47,10 @@ export class ProgramChairService {
   }
 
   create(chair: ProgramChair): Observable<ProgramChair> {
-    return this.http.post<ProgramChair>(this.apiUrl, chair, this.httpOptions)
+    console.log('Sending chair data:', JSON.stringify(chair, null, 2));
+    console.log('HTTP Options:', this.httpOptions);
+    // Use the new /create endpoint that works with DTO
+    return this.http.post<ProgramChair>(`${this.apiUrl}/create`, chair, this.httpOptions)
       .pipe(
         tap(newChair => console.log('Created chair:', newChair)),
         catchError(this.handleError)
@@ -94,5 +98,17 @@ export class ProgramChairService {
   }
   deleteCommittee(chairId: number, committeeId: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${chairId}/committees/${committeeId}`);
+  }
+
+  // Institution (Many-to-One)
+  assignToInstitution(chairId: number, institutionId: number): Observable<ProgramChair> {
+    return this.http.put<ProgramChair>(`${this.apiUrl}/${chairId}/institution/${institutionId}`, {})
+      .pipe(catchError(this.handleError));
+  }
+
+  // Research Areas (Many-to-Many)
+  addResearchArea(chairId: number, researchAreaId: number): Observable<ProgramChair> {
+    return this.http.post<ProgramChair>(`${this.apiUrl}/${chairId}/research-areas/${researchAreaId}`, {})
+      .pipe(catchError(this.handleError));
   }
 }

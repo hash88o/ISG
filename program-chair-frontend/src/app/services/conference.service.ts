@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Conference } from '../models/relationships.model';
+import { Conference } from '../models/program-chair.model';
 
 @Injectable({ providedIn: 'root' })
 export class ConferenceService {

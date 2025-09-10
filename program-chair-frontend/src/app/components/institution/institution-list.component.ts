@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { InstitutionService } from '../../services/institution.service';
-import { Institution } from '../../models/relationships.model';
+import { Institution } from '../../models/program-chair.model';
 import { InstitutionFormComponent } from './institution-form/institution-form.component';
 import { CommonModule } from '@angular/common';
 @Component({

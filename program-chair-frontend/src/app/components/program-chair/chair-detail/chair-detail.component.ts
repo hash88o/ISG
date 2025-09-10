@@ -21,7 +21,7 @@ export class ChairDetailComponent implements OnInit {
   deleteConference(conf: Conference) {
     if (this.chair && conf.id && confirm('Delete this conference from Program Chair?')) {
       this.loading = true;
-      this.chairService.deleteConference(this.chair.chair_id, conf.id).subscribe({
+      this.chairService.deleteConference(this.chair.id!, conf.id).subscribe({
         next: () => {
           this.reloadChair();
         },
@@ -37,7 +37,7 @@ export class ChairDetailComponent implements OnInit {
   deleteCommittee(comm: Committee) {
     if (this.chair && comm.id && confirm('Delete this committee from Program Chair?')) {
       this.loading = true;
-      this.chairService.deleteCommittee(this.chair.chair_id, comm.id).subscribe({
+      this.chairService.deleteCommittee(this.chair.id!, comm.id).subscribe({
         next: () => {
           this.reloadChair();
         },
@@ -86,7 +86,7 @@ export class ChairDetailComponent implements OnInit {
   }
   onSaveProfile(profile: ChairProfile) {
     if (this.chair) {
-      this.chairService.updateProfile(this.chair.chair_id, profile).subscribe(() => {
+      this.chairService.updateProfile(this.chair.id!, profile).subscribe(() => {
         this.reloadChair();
         this.showProfileForm = false;
       });
@@ -103,8 +103,8 @@ export class ChairDetailComponent implements OnInit {
   onSaveConference(conference: Conference) {
     if (this.chair) {
       const obs = conference.id
-        ? this.chairService.updateConference(this.chair.chair_id, conference)
-        : this.chairService.addConference(this.chair.chair_id, conference);
+        ? this.chairService.updateConference(this.chair.id!, conference)
+        : this.chairService.addConference(this.chair.id!, conference);
       obs.subscribe(() => {
         this.reloadChair();
         this.showConferenceForm = false;
@@ -124,8 +124,8 @@ export class ChairDetailComponent implements OnInit {
   onSaveCommittee(committee: Committee) {
     if (this.chair) {
       const obs = committee.id
-        ? this.chairService.updateCommittee(this.chair.chair_id, committee)
-        : this.chairService.addCommittee(this.chair.chair_id, committee);
+        ? this.chairService.updateCommittee(this.chair.id!, committee)
+        : this.chairService.addCommittee(this.chair.id!, committee);
       obs.subscribe(() => {
         this.reloadChair();
         this.showCommitteeForm = false;
@@ -141,7 +141,7 @@ export class ChairDetailComponent implements OnInit {
   private reloadChair() {
     if (this.chair) {
       this.loading = true;
-      this.chairService.getById(this.chair.chair_id).subscribe({
+      this.chairService.getById(this.chair.id!).subscribe({
         next: (data) => {
           this.chair = data;
           this.loading = false;

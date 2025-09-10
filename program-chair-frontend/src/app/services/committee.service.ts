@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Committee } from '../models/relationships.model';
+import { Committee } from '../models/program-chair.model';
 
 @Injectable({ providedIn: 'root' })
 export class CommitteeService {

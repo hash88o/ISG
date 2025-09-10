@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ConferenceService } from '../../services/conference.service';
-import { Conference } from '../../models/relationships.model';
+import { Conference } from '../../models/program-chair.model';
 import { ConferenceFormComponent } from './conference-form/conference-form.component';
 import { CommonModule } from '@angular/common';
 @Component({
